@@ -27,6 +27,9 @@ export class MemoModal extends Modal {
 	onOpen(): void {
 		const { contentEl } = this;
 		contentEl.empty();
+		// Reserve the mobile safe area on the outer container so the dialog
+		// shrinks above the keyboard instead of growing blank space inside.
+		contentEl.closest(".modal-container")?.classList.add("blackburn-memo-dialog-container");
 		const wrapper = contentEl.createDiv();
 		wrapper.addClass("blackburn-modal");
 
